@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">GemiSpeak</string>
+    <string name="notif_channel_name">GemiSpeak 语音与直播保活</string>
+</resources>

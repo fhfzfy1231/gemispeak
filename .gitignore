@@ -1,0 +1,26 @@
+# Gradle & Kotlin
+.gradle/
+.kotlin/
+build/
+**/build/
+local.properties
+
+# Android Studio / IntelliJ
+.idea/
+*.iml
+
+# Signing keys (NEVER commit)
+keystore/
+*.keystore
+*.jks
+
+# Rust build artifacts
+ts6-core-rs/target/
+
+# APKs & bundles
+*.apk
+*.aab
+
+# OS
+.DS_Store
+Thumbs.db

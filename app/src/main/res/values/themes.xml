@@ -1,0 +1,3 @@
+<resources>
+    <style name="Theme.Ts6Native" parent="android:Theme.Material.NoActionBar" />
+</resources>

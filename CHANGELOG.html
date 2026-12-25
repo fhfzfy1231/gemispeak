@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GemiSpeak 更新日志 · Changelog</title>
+  <style>
+    :root {
+      --bg: #f5f7fc;
+      --surface: #ffffff;
+      --surface-alt: #eef2ff;
+      --text: #111827;
+      --muted: #5b6475;
+      --border: #e3e8f5;
+      --primary: #4d6bfe;
+      --primary-soft: rgba(77, 107, 254, 0.12);
+      --feat: #10b981;
+      --feat-bg: rgba(16, 185, 129, 0.12);
+      --fix: #f59e0b;
+      --fix-bg: rgba(245, 158, 11, 0.12);
+      --ui: #6366f1;
+      --ui-bg: rgba(99, 102, 241, 0.12);
+      --sec: #ef4444;
+      --sec-bg: rgba(239, 68, 68, 0.12);
+      --shadow: 0 8px 28px rgba(17, 24, 39, 0.06);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0d111a;
+      --surface: #151b28;
+      --surface-alt: #1c2436;
+      --text: #edf2ff;
+      --muted: #9aa6be;
+      --border: #253047;
+      --primary: #5b7bff;
+      --primary-soft: rgba(91, 123, 255, 0.18);
+      --shadow: 0 10px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 36px 20px 64px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #4d6bfe 0%, #2f4ee0 100%);
+      color: #fff;
+      border-radius: 20px;
+      padding: 32px 28px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .brand h1 {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .badge-latest {
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .brand p {
+      margin-top: 8px;
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 14px;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    button.theme-btn {
+      background: rgba(255, 255, 255, 0.18);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    button.theme-btn:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .stat-value {
+      font-size: 20px;
+      font-weight: 700;
+      margin-top: 4px;
+      color: var(--primary);
+    }
+
+    .notice {
+      background: var(--surface-alt);
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 14px 18px;
+      font-size: 13.5px;
+      color: var(--text);
+      margin-bottom: 28px;
+    }
+
+    .timeline {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .version-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .version-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .version-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .version-tag {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .version-name {
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .version-date {
+      font-size: 12.5px;
+      color: var(--muted);
+      background: var(--surface-alt);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    ul.changes {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    ul.changes li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14px;
+    }
+
+    .pill {
+      flex-shrink: 0;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-top: 3px;
+      letter-spacing: 0.2px;
+    }
+
+    .pill.feat {
+      color: var(--feat);
+      background: var(--feat-bg);
+    }
+
+    .pill.fix {
+      color: var(--fix);
+      background: var(--fix-bg);
+    }
+
+    .pill.ui {
+      color: var(--ui);
+      background: var(--ui-bg);
+    }
+
+    .pill.sec {
+      color: var(--sec);
+      background: var(--sec-bg);
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.9em;
+      background: var(--surface-alt);
+      padding: 1px 6px;
+      border-radius: 5px;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    footer a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1>
+          GemiSpeak 更新日志
+          <span class="badge-latest">v1.0.0 Release</span>
+        </h1>
+        <p>第三方的 TeamSpeak 6（TS6）安卓开发版客户端 · 版本演进与修改记录</p>
+      </div>
+      <div class="header-actions">
+        <button class="theme-btn" id="themeToggle" type="button">切换深色模式</button>
+      </div>
+    </header>
+
+    <section class="stats">
+      <div class="stat-card">
+        <div class="stat-label">当前版本</div>
+        <div class="stat-value">v1.0.0 (100)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">应用包名</div>
+        <div class="stat-value" style="font-size: 17px;">com.gemispeak</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">原生架构</div>
+        <div class="stat-value" style="font-size: 17px;">arm64-v8a · Rust</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">最低系统</div>
+        <div class="stat-value" style="font-size: 17px;">Android 8.0+</div>
+      </div>
+    </section>
+
+    <div class="notice">
+      <strong>隐私与安全提示：</strong>本文档与开源仓库均已隐去所有私有服务器地址、TURN 中继地址、用户名、密码及签名密钥。使用移动流量观看 TS6 视频直播时，请在应用内自行配置 TURN 中继。
+    </div>
+
+    <main class="timeline">
+      <!-- v1.0.0 -->
+      <article class="version-card">
+        <div class="version-head">
+          <div class="version-title">
+            <span class="version-tag">v1.0.0</span>
+            <span class="version-name">GemiSpeak 正式更名与首个 Release</span>
+          </div>
+          <span class="version-date">2026-12-25 · 里程碑</span>
+        </div>
+        <ul class="changes">
+          <li><span class="pill ui">品牌</span>应用名称正式更名为 <strong>GemiSpeak</strong>，包名切换为 <code>com.gemispeak</code>（保留 JNI 命名空间兼容 <code>libts6_core.so</code>），版本号升级为 <code>1.0.0</code>（<code>versionCode = 100</code>）。</li>
+          <li><span class="pill ui">图标</span>制作并应用融合 TeamSpeak 耳机造型与官方 Gemini 彩色星芒的启动图标（生成 <code>mdpi</code> 至 <code>xxxhdpi</code> 全套普通/圆形图标）。</li>
+          <li><span class="pill sec">签名</span>配置 Release 正式签名（Alias: <code>AkagiZen</code>）；开源仓库中移除硬编码密码，改由环境变量 <code>GEMISPEAK_STORE_PASS</code> / <code>GEMISPEAK_KEY_PASS</code> 注入。</li>
+          <li><span class="pill sec">脱敏</span>清空源码与配置中默认的私有 TURN 地址、用户名和密码，默认改为关闭状态，支持在应用内手动填写。</li>
+          <li><span class="pill feat">仓库</span>完善 <code>README.md</code>、<code>.gitignore</code>（屏蔽 <code>keystore/</code> 与构建产物）、GitHub Actions 产物匹配规则与本更新日志页面 <code>CHANGELOG.html</code>。</li>
+        </ul>
+      </article>
+
+      <!-- v0.7.x -->
+      <article class="version-card">
+        <div class="version-head">
+          <div class="version-title">
+            <span class="version-tag">v0.7.1</span>
+            <span class="version-name">小组件 4×2 升级与返回通话页修复</span>
+          </div>
+          <span class="version-date">2026-12-25</span>
+        </div>
+        <ul class="changes">
+          <li><span class="pill ui">小组件</span>将桌面小组件从 2×2 调整为 <strong>4×2</strong>（<code>minWidth=250dp</code>、<code>minHeight=110dp</code>，支持横竖缩放），更完整展示服务器名与说话成员。</li>
+          <li><span class="pill fix">修复</span>为 <code>MainActivity</code> 配置 <code>android:launchMode="singleTask"</code>，小组件空白区域点击改为 <code>ACTION_MAIN</code> + <code>CATEGORY_LAUNCHER</code> + <code>FLAG_ACTIVITY_SINGLE_TOP</code>，避免回到桌面再点击时被重置回连接界面。</li>
+        </ul>
+      </article>
+
+      <article class="version-card">
+        <div class="version-head">
+          <div class="version-title">
+            <span class="version-tag">v0.7.0</span>
+            <span class="version-name">闭耳输出、收藏夹、桌面小组件与通知栏升级</span>
+          </div>
+          <span class="version-date">2026-12-25</span>
+        </div>
+        <ul class="changes">
+          <li><span class="pill feat">新增</span>底部控制栏新增 <strong>闭耳 / 关闭音频输出</strong> 按钮，同步 <code>client_output_muted</code> 状态到服务器。</li>
+          <li><span class="pill feat">新增</span>新增 <code>FavoriteStore</code> 多服务器收藏功能，支持保存多个服务器并一键连接。</li>
+          <li><span class="pill feat">新增</span>注册桌面小组件（<code>Ts6WidgetProvider</code>），支持未连接时一键重连上次服务器，已连接时查看说话成员并快捷控制闭麦、闭耳与切换输出模式。</li>
+          <li><span class="pill ui">优化</span>前台常驻通知栏实时显示当前所在服务器与正在说话的成员。</li>
+        </ul>
+      </article>
+
+      <!-- v0.6.x -->
+      <article class="version-card">
+        <div class="version-head">
+          <div class="version-title">
+            <span class="version-tag">v0.6.0</span>
+            <span class="version-name">直播交互优化与 DeepSeek 蓝白 / 深色主题</span>
+          </div>
+          <span class="version-date">2026-12-25</span>
+        </div>
+        <ul class="changes">
+          <li><span class="pill ui">主题</span>全应用重绘为 <strong>DeepSeek 蓝（#4D6BFE）+ 白</strong> 浅色主题，并新增可持久化的深色模式开关（<code>#0D111A</code> / <code>#5B7BFF</code>）。</li>
+          <li><span class="pill ui">直播</span><code>StreamPlayerView</code> 支持点击直播画面滑出/收起顶部控制横幅。</li>
+          <li><span class="pill feat">直播</span>全屏观看时自动切换横屏（<code>SENSOR_LANDSCAPE</code>）并隐藏系统状态栏与导航栏，退出全屏恢复竖屏。</li>
+        </ul>
+      </article>
+
+      <!-- v0.5.x -->
+      <article class="version-card">
+        <div class="version-head">
+          <div class="version-title">
+            <span class="version-tag">v0.5.0</span>
+            <span class="version-name">TURN 中继支持与 NAT 穿透打通</span>
+          </div>
+          <span class="version-date">2026-12-25</span>
+        </div>
+        <ul class="changes">
+          <li><span class="pill feat">直播</span>在 <code>WebRtcStreamEngine</code> 中新增可配置 <strong>TURN 中继</strong> 支持，以及国内备用 STUN 节点（<code>stun.miwifi.com:3478</code>、<code>stun.qq.com:3478</code>），解决移动蜂窝网络对称型 NAT 无法观看 P2P 直播的问题。</li>
+          <li><span class="pill ui">设置</span>语音设置弹窗新增 TURN 开关与地址、用户名、密码输入框（已脱敏，开源版默认留空）。</li>
+          <li><span class="pill fix">修复</span>增加 ICE/Codec/PeerConnection 详细诊断日志；真机验证 TS6 桌面端直播画面流畅播放。</li>
+        </ul>
+      </article>
+
+      <!-- v0.4.x -->
+      <article class="version-card">
+        <div class="version-head">
+          <div class="version-title">
+            <span class="version-tag">v0.4.1</span>
+            <span class="version-name">信令修复、日志导出与 Ghost UID 清理</span>
+          </div>
+          <span class="version-date">2026-12-25</span>
+        </div>
+        <ul class="changes">
+          <li><span class="pill fix">修复</span>修复 <code>ts3j</code> 执行 <code>requeststreaminfo</code> 与 <code>joinstreamrequest</code> 时抛出 <code>return_code already set</code> 的异常。</li>
+          <li><span class="pill fix">修复</span>拆分信令线程与连接线程，退出时执行 <code>disconnectBlocking(2000L)</code>，并在 <code>Ts6SessionService.onTaskRemoved()</code> 中补齐断开逻辑，解决重连提示 <code>too many clones already connected</code> 的问题。</li>
+          <li><span class="pill feat">工具</span>诊断日志页“复制全部”升级为自动写入 <code>Download/ts6-log-*.txt</code>（<code>MediaStore.Downloads</code>），复制文件 URI 到剪贴板并提供系统分享按钮。</li>
+        </ul>
+      </article>
+
+      <article class="version-card">
+        <div class="version-head">
+          <div class="version-title">
+            <span class="version-tag">v0.4.0</span>
+            <span class="version-name">静音状态同步与 TS6 直播信令接入</span>
+          </div>
+          <span class="version-date">2026-12-25</span>
+        </div>
+        <ul class="changes">
+          <li><span class="pill fix">修复</span>本机麦克风静音后圆圈即时变红，并通过 <code>clientupdate</code> 同步 <code>client_input_muted</code> 至服务器。</li>
+          <li><span class="pill feat">直播</span>在 <code>RealTsClient</code> 中拦截 <code>notify*stream*</code> 事件，打通 TS6 直播发现、观看请求与 WebRTC SDP/ICE 交换流程。</li>
+        </ul>
+      </article>
+
+      <!-- v0.3.0 -->
+      <article class="version-card">
+        <div class="version-head">
+          <div class="version-title">
+            <span class="version-tag">v0.3.0</span>
+            <span class="version-name">说话指示、VAD 人声检测与时间戳 APK</span>
+          </div>
+          <span class="version-date">2026-12-25</span>
+        </div>
+        <ul class="changes">
+          <li><span class="pill feat">语音</span>还原 TS 经典说话指示标记：说话时成员前圆圈从空心变为实心（通过 <code>PacketBody0Voice</code> 追踪远端 <code>clientId</code>）。</li>
+          <li><span class="pill feat">语音</span>在 <code>AudioEngine</code> 中实现 dBFS 电平表、<strong>VAD 音量阈值检测</strong>（3 dB 滞回 + 350 ms 保持）与 <strong>ZCR 人声检测过滤</strong>。</li>
+          <li><span class="pill ui">构建</span>Gradle 输出 APK 文件名自动附带生成时间戳（<code>yyyyMMdd-HHmmss</code>），方便多版本真机对比测试。</li>
+        </ul>
+      </article>
+
+      <!-- v0.2.x -->
+      <article class="version-card">
+        <div class="version-head">
+          <div class="version-title">
+            <span class="version-tag">v0.2.1</span>
+            <span class="version-name">Android 14+ 前台服务闪退修复</span>
+          </div>
+          <span class="version-date">2026-12-25</span>
+        </div>
+        <ul class="changes">
+          <li><span class="pill fix">修复</span>解决点击连接后因 Android 14+ <code>foregroundServiceType</code> 校验触发的 <code>SecurityException</code> 闪退（收敛为 <code>microphone</code> 类型并显式传递类型常量）。</li>
+          <li><span class="pill feat">诊断</span>在 <code>DiagLog.init()</code> 中增加未捕获异常持久化（<code>last-crash.log</code>），补齐蓝牙与 <code>WakeLock</code> 权限。</li>
+        </ul>
+      </article>
+
+      <article class="version-card">
+        <div class="version-head">
+          <div class="version-title">
+            <span class="version-tag">v0.2.0</span>
+            <span class="version-name">真实服务器联机与双向 Opus 语音</span>
+          </div>
+          <span class="version-date">2026-12-25</span>
+        </div>
+        <ul class="changes">
+          <li><span class="pill feat">联机</span>复用纯 Java <code>ts3j.jar</code>、<code>concentus.jar</code> 等依赖，实现真实 TS6 服务器连接、频道树、频道密码验证、频道聊天与 Ed25519 身份持久化。</li>
+          <li><span class="pill feat">语音</span>实现 48 kHz 单声道 / 20 ms 帧双向 Opus 语音通话与音频路由切换（扬声器/听筒/蓝牙）。</li>
+          <li><span class="pill feat">核心</span>完成 <code>ts6-core-rs</code> Rust 原生核心交叉编译（<code>arm64-v8a</code>，<code>libts6_core.so</code>）及 JNI 联通验证。</li>
+        </ul>
+      </article>
+
+      <!-- v0.1.0 -->
+      <article class="version-card">
+        <div class="version-head">
+          <div class="version-title">
+            <span class="version-tag">v0.1.0</span>
+            <span class="version-name">项目初始化与纯 Kotlin 协议层</span>
+          </div>
+          <span class="version-date">2026-12-25</span>
+        </div>
+        <ul class="changes">
+          <li><span class="pill feat">架构</span>搭建 <code>:ts6-proto</code>（纯 Kotlin JVM）、<code>ts6-core-rs</code>（Rust JNI）与 <code>:app</code>（Jetpack Compose + Material 3）三层架构。</li>
+          <li><span class="pill feat">协议</span>净室实现 <code>Ts6Command</code>、<code>MiniJson</code>、<code>SdpNormalizer</code>、<code>Ts6StreamProtocol</code> 与 <code>StreamSessionManager</code>，配套 JUnit 单元测试。</li>
+          <li><span class="pill feat">CI</span>初始化 GitHub Actions 自动测试与构建工作流。</li>
+        </ul>
+      </article>
+    </main>
+
+    <footer>
+      <p>
+        GemiSpeak · 第三方 TeamSpeak 6 安卓开发版客户端 · 返回仓库 <a href="README.md">README.md</a>
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    const btn = document.getElementById("themeToggle");
+    const root = document.documentElement;
+    function applyTheme(dark) {
+      if (dark) {
+        root.setAttribute("data-theme", "dark");
+        btn.textContent = "切换浅色模式";
+      } else {
+        root.removeAttribute("data-theme");
+        btn.textContent = "切换深色模式";
+      }
+      localStorage.setItem("gemispeak-changelog-theme", dark ? "dark" : "light");
+    }
+    const saved = localStorage.getItem("gemispeak-changelog-theme");
+    applyTheme(saved === "dark" || (!saved && window.matchMedia("(prefers-color-scheme: dark)").matches));
+    btn.addEventListener("click", () => {
+      applyTheme(root.getAttribute("data-theme") !== "dark");
+    });
+  </script>
+</body>
+</html>
