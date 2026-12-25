@@ -5,7 +5,7 @@
 - 包名：`com.gemispeak`（Debug 版：`com.gemispeak.debug`）
 - 当前版本：`v1.0.0`（`versionCode = 100`）
 - 架构支持：`arm64-v8a`（Android 8.0 / API 26+）
-- 更新记录：详见 [CHANGELOG.html](CHANGELOG.html)
+- 更新记录：详见 [CHANGELOG.html](https://htmlpreview.github.io/?https://github.com/fhfzfy1231/gemispeak/blob/main/CHANGELOG.html)
 
 > **安全说明**：本仓库已移除所有私有服务器地址、TURN 中继地址、用户名、密码与签名密钥。如需在移动流量（对称型 NAT）环境下观看 TS6 视频直播，请在应用内 **语音设置 → 启用 TURN 中继** 中自行填写你的 TURN 服务器信息。
 
